@@ -4,7 +4,7 @@ import Link from 'next/link'
 import '../styles/global.css'
 import { linkResolver, repositoryName } from '../prismicio'
 // import { PrismicPreview } from '@prismicio/next'
-import PlausibleProvider from 'next-plausible'
+import Script from 'next/script'
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -19,9 +19,8 @@ function MyApp({ Component, pageProps }: AppProps) {
       {/* Disable preview temporarily because the prismic preview 
       loads google fonts which is not GDPR compliant */}
       {/* <PrismicPreview repositoryName={repositoryName}> */}
-      <PlausibleProvider domain="aerosolalliance.com">
+        <Script src="https://cloud.umami.is/script.js" data-website-id="3300dc62-2c6b-419e-ae47-04e457520561"></Script>
         <Component {...pageProps} />
-      </PlausibleProvider>
       {/* </PrismicPreview> */}
     </PrismicProvider>
   );
